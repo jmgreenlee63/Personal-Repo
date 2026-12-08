@@ -30,7 +30,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
         conn, addr = server.accept()
         t = threading.Thread(target=handle_client, args=(cid, conn))
         handlers.append(t)
-        t.run()
+        t.start()
     for t in handlers:
         if t.ident is not None:
             t.join()
